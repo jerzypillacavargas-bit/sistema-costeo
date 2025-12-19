@@ -1,0 +1,318 @@
+/* === Paso 1: Tema base + Navbar + Cards + Botones + Forms === */
+
+/* Paleta y radios (ajusta a tu marca) */
+:root{
+  --c-primary: #1e88e5;          /* azul principal */
+  --c-primary-600:#1565c0;       /* hover */
+  --c-accent:  #40c4ff;          /* detalles */
+  --c-dark:    #0f172a;          /* dark slate */
+  --c-body:    #0b1220;
+  --c-muted:   #6b7280;
+  --radius:    14px;
+  --shadow-sm: 0 4px 14px rgba(2,6,23,.08);
+  --shadow-md: 0 10px 24px rgba(2,6,23,.10);
+}
+
+/* Fondo y tipografía general */
+html,body{
+  background: #f6f8fb;
+  color: var(--c-body);
+}
+.container{
+  max-width: 1200px;
+}
+
+/* Navbar */
+.navbar{
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.navbar-dark{
+  background: linear-gradient(180deg, #0b1a33 0%, #0f223f 100%) !important;
+}
+.navbar .navbar-brand{
+  font-weight: 700;
+  letter-spacing:.3px;
+}
+.navbar .nav-link{
+  color: rgba(255,255,255,.85) !important;
+}
+.navbar .nav-link:hover{
+  color: #fff !important;
+}
+.navbar .nav-link.active{
+  color: #fff !important;
+  background: rgba(255,255,255,.08);
+  border-radius: 10px;
+}
+
+/* Cards (paneles) */
+.card{
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card-header{
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+.card.shadow-sm:hover{
+  box-shadow: var(--shadow-md);
+  transition: box-shadow .2s ease;
+}
+
+/* Botones */
+.btn{
+  border-radius: 10px;
+}
+.btn-primary{
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+}
+.btn-primary:hover{
+  background: var(--c-primary-600);
+  border-color: var(--c-primary-600);
+}
+.btn-outline-secondary{
+  border-color: #cfd6e4;
+  color: var(--c-body);
+}
+.btn-outline-secondary:hover{
+  background:#eef2f8;
+  border-color:#cfd6e4;
+}
+
+/* Formularios */
+.form-label{
+  font-weight:600;
+}
+.form-control, .form-select{
+  border-radius: 10px;
+  border:1px solid #d9e0ec;
+}
+.form-control:focus, .form-select:focus{
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 .2rem rgba(30,136,229,.15);
+}
+
+/* Tablas */
+.table{
+  background:#fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.table thead.table-light th{
+  color:#0b1220;
+  background:#f1f5fb !important;
+  border-bottom:1px solid #e6edf7 !important;
+}
+.table-striped>tbody>tr:nth-of-type(odd)>*{
+  background-color: #fafcff !important;
+}
+.table-hover tbody tr:hover>*{
+  background:#eef4ff !important;
+}
+
+/* Badges de estado */
+.badge.bg-success{
+  background:#13b981 !important;
+}
+.badge.bg-secondary{
+  background:#9aa4b2 !important;
+}
+
+/* Alerts más suaves */
+.alert{
+  border-radius: 12px;
+  border:1px solid #e7eef9;
+}
+
+/* Inputs de número más compactos en tablas */
+.table .form-control{
+  height: 36px;
+  padding: .25rem .5rem;
+}
+/* === Paso 2: Tablas + Modals CRUD (Materiales / Mano de Obra) === */
+
+/* Contenedor de cabecera (título + botón "Nuevo") */
+.page-header-actions{
+  display:flex; gap:.75rem; align-items:center; justify-content:space-between;
+}
+
+/* Barra de búsqueda compacta (form de la navbar o superior) */
+.search-bar input.form-control{
+  min-width: 260px;
+  border-radius: 10px;
+}
+
+/* Tabla: encabezado "pegado" y scroll suave en contenedor */
+.table-wrap{
+  max-height: 60vh;            /* alto razonable */
+  overflow: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  background:#fff;
+}
+.table-wrap .table{
+  margin-bottom: 0;
+}
+.table thead th{
+  position: sticky; top: 0; z-index: 2;
+  background:#f1f5fb !important;
+}
+
+/* Columnas numéricas alineadas a la derecha */
+th.text-end, td.text-end { text-align: right; }
+
+/* Columna de acciones más clara */
+.table td.actions{
+  white-space: nowrap;
+  width: 160px;
+}
+.table td .btn{
+  padding: .25rem .5rem;
+}
+
+/* Estados (Activo/Inactivo) como pills */
+.badge{
+  padding:.45rem .6rem; border-radius: 999px; font-weight:600;
+}
+
+/* Modal CRUD: ancho, espaciados y títulos */
+.modal-content{
+  border:0; border-radius: 16px; box-shadow: var(--shadow-md);
+}
+.modal-header{
+  border-bottom: 0; padding-bottom: .25rem;
+}
+.modal-title{
+  font-weight: 700;
+}
+.modal-body .form-label{
+  font-weight: 600;
+}
+.modal-footer{
+  border-top: 0; padding-top: 0;
+}
+
+/* Inputs en modals más “respirados” */
+.modal .form-control, .modal .form-select{
+  height: 42px;
+}
+
+/* Botones principales dentro del modal */
+.modal .btn-success{
+  padding:.5rem 1rem;
+}
+
+/* Alertas en páginas CRUD más sutiles */
+.alert-info{
+  background:#f3f8ff; color:#1f3a67; border-color:#dbe7ff;
+}
+
+/* Hover de filas más notorio en tablas CRUD */
+.table-hover tbody tr:hover>*{
+  background:#eef6ff !important;
+}
+
+/* Responsive: en pantallas pequeñas, apilar inputs del modal a 1 columna */
+@media (max-width: 576px){
+  .search-bar input.form-control{ min-width: 100%; }
+  .table-wrap{ max-height: unset; }
+}
+/* === Paso 3: Productos (BOM + Operaciones + Panel de costos) === */
+
+/* Separadores y títulos de sección */
+.section-card .card-header{
+  background:#f7f9fe;
+  border-bottom:1px solid #e6edf7;
+  font-weight:700;
+}
+.section-card .card-body{ padding-top: 1rem; }
+
+/* Panel lateral de costos (fijo visual y más protagonista) */
+.panel-costos .card-header{
+  background: linear-gradient(180deg, var(--c-primary) 0%, var(--c-primary-600) 100%) !important;
+  color:#fff !important;
+  border-bottom: 0;
+}
+.panel-costos .list-group-item{
+  display:flex; justify-content:space-between; align-items:center;
+  border:0; border-bottom:1px dashed #e5eaf3;
+  padding:.65rem .25rem;
+}
+.panel-costos .list-group-item:last-child{
+  border-bottom:0;
+}
+.panel-costos .list-group-item strong{
+  font-variant-numeric: tabular-nums; /* alinea importes */
+}
+.panel-costos .list-group-item.total{
+  background:#f7fafc; font-weight:700; border-radius: 10px; margin-top:.35rem;
+}
+
+/* Contadores/etiquetas dentro de secciones */
+.kpi-chip{
+  font-size:.825rem; background:#eef4ff; color:#183a75;
+  border:1px solid #d9e6ff; padding:.15rem .5rem; border-radius:999px;
+}
+
+/* Formularios embebidos (agregar material / operación) */
+.inline-form .form-label{ font-weight:600; }
+.inline-form .form-control, .inline-form .form-select{
+  height: 42px;
+}
+
+/* Tablas de BOM y Operaciones */
+.table-bom tfoot th, .table-op tfoot th{
+  background:#f7f9fe; border-top:1px solid #e6edf7; font-weight:700;
+}
+.table-bom td, .table-op td{ vertical-align: middle; }
+.table-bom .num, .table-op .num{ text-align:right; font-variant-numeric: tabular-nums; }
+
+/* Botón Quitar más compacto */
+.btn-line{
+  padding:.25rem .5rem; border-radius: 8px;
+}
+
+/* Aviso lateral */
+.tip{
+  background:#eef6ff; border:1px solid #d6e8ff; color:#183a75;
+  border-radius: 12px; padding:.75rem .9rem;
+}
+/* === Paso 4: Órdenes y Reportes === */
+
+/* Header con filtros */
+.filters {
+  display: flex; gap: .5rem; flex-wrap: wrap; align-items: center;
+}
+.filters .form-control, .filters .form-select { height: 38px; }
+.filters .btn { height: 38px; }
+
+/* Chips/resumen del filtro aplicado */
+.filter-chip {
+  background:#eef6ff; color:#183a75; border:1px solid #d6e8ff;
+  padding:.25rem .55rem; border-radius:999px; font-size:.8rem; font-weight:600;
+}
+
+/* Botón de Exportar CSV destacado */
+.btn-export {
+  border:1px solid #cfe3ff; background:#f5f9ff; color:#0b3a82;
+}
+.btn-export:hover { background:#e8f2ff; }
+
+/* Tablas de listados largos */
+.table-wide thead th { position: sticky; top: 0; z-index: 2; }
+.table-wide { margin-bottom: 0; }
+.list-wrap { max-height: 60vh; overflow:auto; border-radius: var(--radius); box-shadow: var(--shadow-sm); background:#fff; }
+
+/* Columnas numéricas y formato de números */
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Totales y unitario en negrita */
+.total { font-weight: 700; }
+
+/* Nota explicativa sutil */
+.note {
+  background:#f7fafc; border:1px solid #e6edf7; border-radius:12px; padding:.6rem .8rem;
+  color:#334155; font-size:.9rem;
+}
